@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155836-5D46-oeis-a115801-carryless-multiplier-equivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C(u,k)$ be the binary carryless product of the nonnegative integers $u$ and $k$ (OEIS A048720). Read the binary digits of each factor, starting at the least significant bit, as coefficients of a polynomial over $\\mathbb{F}_2$. Multiply the polynomials and read the resulting coefficients as binary digits.\n\nProve or disprove that for every nonnegative integer $k$,\n$$\n9k=C(25,k)\\quad\\Longleftrightarrow\\quad 15k=C(19,k).\n$$",
+          "title": "Equivalence of the binary carryless multiplier conditions for OEIS A115801",
+          "value": "The two equations define a sequence using different pairs of multipliers for ordinary and carryless multiplication. Their equivalence would give a second description of the sequence for inputs of every binary length."
+        },
+        "zh": {
+          "statement": "设 $C(u,k)$ 为非负整数 $u$ 和 $k$ 的二进制无进位乘积（OEIS A048720）。从最低位起，将两个数的二进制数位分别视为 $\\mathbb{F}_2$ 上的多项式系数。将两个多项式相乘，再把所得系数读作二进制数位。\n\n证明或否证下述命题。对每个非负整数 $k$，都有\n$$\n9k=C(25,k)\\quad\\Longleftrightarrow\\quad 15k=C(19,k).\n$$",
+          "title": "OEIS A115801 的两种二进制无进位乘法条件等价性",
+          "value": "两个等式分别使用不同的通常乘数和无进位乘数来定义数列。若两条件等价，就可以用第二个等式刻画该数列，且适用于任意二进制长度的输入。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antti Karttunen"
+        ],
+        "locator": "OEIS A115801, revision 20. NAME gives the first equation. COMMENTS, “Conjecture: also k such that 15*k = A048720(19,k).”, dated 21 December 2025, conjectures the second description of the same sequence.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen stated the equivalence as a conjecture on 21 December 2025 in OEIS A115801. OEIS A048720 records binary polynomial multiplication. Trureturing proves the full equivalence in CarrylessMultiplierEquivalence.result.",
+        "revision": "03b3255fd33a24946f04f0224b6b45698b0d4005",
+        "sha256": "5daf676e6adc5772b3e68ac3ad88f258cbf0097c5b6fcc658371fc8a1094cf64"
+      },
+      "state": "preparing",
+      "target_digest": "f5a53e0d0f0cd22ca80981ba5fc41256946a065bc0408d55f41b05722cbdf30a"
+    }
+  }
 }

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero branch returns zero. A low zero shifts the remaining product by one binary place and a low one contributes u by exclusive OR. The operation also gives zero when u is zero.",
+      "clause": "carryless-definition",
+      "conclusion": "The natural number returned by a115801Carryless encodes the coefficients of the polynomial product over the two-element field, exactly the mathematical meaning assigned to C(u,k).",
+      "definitions": "The OEIS A115801 NAME identifies A048720 and the PARI program at line 279 multiplies binary polynomials modulo two. Scaling the recursive result by two shifts coefficients, and exclusive OR with u adds the low-digit contribution in the odd case. Upstream binaryProduct has identical recursion at lines 20–21 and carryless_eq at lines 109–117 supplies the coefficient-convolution identification.",
+      "dependencies": "The frozen definition uses Mathlib Nat.evenOddRec, natural multiplication and natural bitwise XOR. The pinned upstream convolution specification and carryless_eq establish the meaning of the same recursion.",
+      "hypotheses": "Both input factors have type Nat. The binary coefficients are interpreted in the two-element field by bitwise exclusive OR, and there is no positivity or length hypothesis.",
+      "nonvacuity": "For instance u=25 and k=1 gives the binary product 25. Arbitrarily long natural-number encodings are accepted and the operation is defined at zero.",
+      "quantifiers": "The operation takes any two nonnegative integers u and k and returns a natural number. Every binary input is covered by the even/odd recursion.",
+      "scope_and_credit": "The operation is attributed to OEIS A048720, identified in A115801 NAME and implemented in its PARI program. The separate full multiplier equivalence is credited to the conjecture author and to the later Trureturing result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 each ordinary product and each carryless product is zero. The equivalence includes this case as well as positive integers of arbitrary binary length.",
+      "clause": "universal-equivalence",
+      "conclusion": "The Lean biconditional asserts both implications of equality of the two sets of solutions. This matches A115801 NAME and the December 21, 2025 COMMENTS and the same positive-row formulation in CROSSREFS.",
+      "definitions": "The left equality is ordinary multiplication by 9 compared with a115801Carryless 25 k, and the right equality is ordinary multiplication by 15 compared with a115801Carryless 19 k. Both use the binary product defined in the first clause.",
+      "dependencies": "The proposition depends on the definition a115801Carryless and ordinary natural multiplication. The fixed upstream result at lines 218–222 covers the full biconditional using the product identity carryless_eq.",
+      "hypotheses": "The proposition has only the natural number domain restriction. The source NAME selects the first equality and the COMMENTS proposes the second description of the same sequence, with no restriction to tested inputs.",
+      "nonvacuity": "The source lists zero and positive elements including 15. The domain is all natural numbers, so the universal proposition has substantive membership tests on both sides.",
+      "quantifiers": "The quantifier ∀ k : ℕ runs over the complete sequence domain, including zero and every finite binary length. The same k appears in all four products.",
+      "scope_and_credit": "Antti Karttunen stated the conjecture in the dated COMMENTS of A115801. The finite test through 2^25 is evidence of the original conjecture. The later fixed Trureturing declaration proves the whole quantified equivalence and is credited as prior-solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero belongs to both sets because the two ordinary multiplications and the recursive carryless operations return zero. The named positive rows in A115872 supply the repeated formulation away from zero.",
+      "clause": "domain-and-ordinary-products",
+      "conclusion": "The universal equivalence compares exactly the memberships selected by the two multiplier equations, preserving the shared k and the ordinary multiplication on their left sides.",
+      "definitions": "The expressions 9 * k and 15 * k are Nat multiplication. The distinct expressions a115801Carryless 25 k and a115801Carryless 19 k use the carryless operation as required by the source.",
+      "dependencies": "Only the natural-number type, its usual multiplication and the previously defined binary product appear in the frozen proposition. No finite enumeration hypothesis enters the target.",
+      "hypotheses": "The two equations use nonnegative integers throughout, as evidenced by the initial zero and the finite check from zero in the original entry. No extra hypothesis occurs in the Lean declaration.",
+      "nonvacuity": "The given OEIS terms include zero and positive entries, so the comparison concerns actual members of both proposed descriptions. The two equalities are well defined at every natural number.",
+      "quantifiers": "There is one bound natural number k. Both sides are evaluated at that same k, and there is no bound on the natural numbers being quantified over.",
+      "scope_and_credit": "This clause retains the complete domain and distinction between the two kinds of products in Karttunen’s A115801 conjecture. The neighboring A115809 inclusion and the A391850 consequence have their own source coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed756fc0d3439129f181b285163587809ae35ea3ff0222d14cde68337886bd5e",
+  "repository": "lean4human/L4H-20261210-155836-5D46-oeis-a115801-carryless-multiplier-equivalence",
+  "reviewer_operation": "site-review--Mf-h8zjAKWyQTnq-RlzQ7L5UlIuz9NzGSxH_AoAyyU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete mathematical statement and assumptions of the frozen README with A115801 NAME, dated COMMENTS, and its PARI definition. All three source obligations are anchored in the frozen source and Target.lean. The target expresses the two-way equivalence for all natural numbers including zero, without the finite test bound. The positive row formulation repeats this conjecture. The separately stated inclusion and the unlocated binary-run characterization are recorded as distinct source coordinates. The saved prior-solution reference identifies the exact pinned proof of this target.",
+  "source_digest": "5daf676e6adc5772b3e68ac3ad88f258cbf0097c5b6fcc658371fc8a1094cf64",
+  "target_id": "proposition"
+}

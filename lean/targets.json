@@ -24,6 +24,30 @@
           "value": "两个等式分别使用不同的通常乘数和无进位乘数来定义数列。若两条件等价，就可以用第二个等式刻画该数列，且适用于任意二进制长度的输入。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero satisfies both equations because the carryless recursion has zero as its initial result, and ordinary multiplication by zero is zero.",
+        "correspondence": {
+          "conclusion": "The full frozen conclusion is an unrestricted biconditional between 9*k = a115801Carryless 25 k and 15*k = a115801Carryless 19 k, matching both proposed descriptions of A115801.",
+          "correspondence": "The source operation, exact multipliers, domain and bidirectional conclusion are preserved. The fixed upstream result has the same universal target after replacing carryless by binaryProduct using carryless_eq, whose body equals the frozen definition.",
+          "definitions": "Binary carryless multiplication means multiplying polynomials with binary coefficients over the two-element field. The source PARI program at line 279 and the pinned upstream convolution identification agree with the frozen even/odd XOR recursion.",
+          "hypotheses": "The only variable is k in Nat, including zero. Both equations use that shared variable and use ordinary natural multiplication for 9*k and 15*k.",
+          "reviewer": "site-review--Mf-h8zjAKWyQTnq-RlzQ7L5UlIuz9NzGSxH_AoAyyU",
+          "scope": "This review addresses only the full A115801 multiplier equivalence. A115809 subset inclusion is another question, A391850 inclusion is a weaker consequence, and the archive mentions a binary-run characterization without its precise statement.",
+          "source_statement": "OEIS A115801 rev. 20 NAME defines the first solution set, and the COMMENTS entry dated 21 December 2025 conjectures that the second equation defines that same set. The CROSSREFS row-15 conjecture repeats the statement for the positive terms."
+        },
+        "dependencies": "The target imports Mathlib and uses natural-number recursion, multiplication and bitwise XOR. The pinned external result and its operation bridge are used only to supply the separate solution.",
+        "domains": "Every nonnegative integer is in the quantified domain, and the binary product accepts two natural-number arguments.",
+        "evidence": {
+          "audit_sha256": "b1608fb854e08a59026552f012512197312456d8580f92abc4307a4ea02bed2b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ed756fc0d3439129f181b285163587809ae35ea3ff0222d14cde68337886bd5e"
+        },
+        "nonvacuity": "The domain contains all natural numbers and the OEIS entry lists actual positive terms as well as zero. Neither side is made vacuous by an impossible hypothesis.",
+        "preparer": "site-publication-03b3255fd33a24946f04f0224b6b45698b0d4005",
+        "reviewer": "site-review--Mf-h8zjAKWyQTnq-RlzQ7L5UlIuz9NzGSxH_AoAyyU",
+        "source_sha256": "5daf676e6adc5772b3e68ac3ad88f258cbf0097c5b6fcc658371fc8a1094cf64",
+        "target_digest": "f5a53e0d0f0cd22ca80981ba5fc41256946a065bc0408d55f41b05722cbdf30a"
+      },
       "source": {
         "authors": [
           "Antti Karttunen"
@@ -34,7 +58,7 @@
         "revision": "03b3255fd33a24946f04f0224b6b45698b0d4005",
         "sha256": "5daf676e6adc5772b3e68ac3ad88f258cbf0097c5b6fcc658371fc8a1094cf64"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f5a53e0d0f0cd22ca80981ba5fc41256946a065bc0408d55f41b05722cbdf30a"
     }
   }

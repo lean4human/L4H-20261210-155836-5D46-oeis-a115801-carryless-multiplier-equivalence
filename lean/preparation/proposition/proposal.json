@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C(u,k)$ be the binary carryless product of the nonnegative integers $u$ and $k$ (OEIS A048720). Read the binary digits of each factor, starting at the least significant bit, as coefficients of a polynomial over $\\mathbb{F}_2$. Multiply the polynomials and read the resulting coefficients as binary digits.",
+      "id": "carryless-definition",
+      "lean_fragment": "def a115801Carryless (u k : ℕ) : ℕ :=\n  k.evenOddRec 0 (fun _ r => 2 * r) (fun _ r => (2 * r) ^^^ u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every nonnegative integer $k$,\n$$\n9k=C(25,k)\\quad\\Longleftrightarrow\\quad 15k=C(19,k).\n$$",
+      "id": "universal-equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 9 * k = a115801Carryless 25 k ↔ 15 * k = a115801Carryless 19 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variable $k$ ranges over all natural numbers, including zero. Both equations use the same $k$. The products $9k$ and $15k$ are ordinary natural-number products.",
+      "id": "domain-and-ordinary-products",
+      "lean_fragment": "∀ k : ℕ, 9 * k = a115801Carryless 25 k ↔ 15 * k = a115801Carryless 19 k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-03b3255fd33a24946f04f0224b6b45698b0d4005",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the equality of the two sets of natural-number solutions, including zero. Its recursive binary product implements the source operation. The fixed Trureturing theorem supplies a complete proof of the biconditional.",
+      "credit": "Antti Karttunen proposed the equivalence in OEIS A115801 on 21 December 2025. A048720 records the binary polynomial product. Trureturing supplies the complete later formal solution in CarrylessMultiplierEquivalence.result at the pinned revision.",
+      "motivation": "The two descriptions of OEIS A115801 compare ordinary integer multiplication with multiplication of binary polynomials by different fixed factors. The dated comment records a finite check through the twenty-fifth power of two and asks for the full equivalence.",
+      "statement": "Let $C(u,k)$ be the binary carryless product of the nonnegative integers $u$ and $k$ (OEIS A048720). Read the binary digits of each factor, starting at the least significant bit, as coefficients of a polynomial over $\\mathbb{F}_2$. Multiply the polynomials and read the resulting coefficients as binary digits.\n\nProve or disprove that for every nonnegative integer $k$,\n$$\n9k=C(25,k)\\quad\\Longleftrightarrow\\quad 15k=C(19,k).\n$$",
+      "title": "Equivalence of the binary carryless multiplier conditions for OEIS A115801"
+    },
+    "zh": {
+      "contribution": "冻结命题将两种条件所确定的自然数解集相同表述为涵盖零的全称双向等价。递推定义实现原文的无进位乘法。Trureturing 的固定定理提供这一完整双向等价的证明。",
+      "credit": "Antti Karttunen 于 2025 年 12 月 21 日在 OEIS A115801 说明栏提出猜想。A048720 记载二进制多项式乘法。Trureturing 在固定版本的 CarrylessMultiplierEquivalence.result 中给出后续完整形式化证明。",
+      "motivation": "OEIS A115801 的两种数列刻画分别比较通常整数乘法和使用不同固定乘数的二进制无进位乘法。2025 年 12 月 21 日的说明栏记录了截至 二的二十五次方 的有限核对，并提出完整等价猜想。",
+      "statement": "设 $C(u,k)$ 为非负整数 $u$ 和 $k$ 的二进制无进位乘积（OEIS A048720）。从最低位起，将两个数的二进制数位分别视为 $\\mathbb{F}_2$ 上的多项式系数。将两个多项式相乘，再把所得系数读作二进制数位。\n\n证明或否证下述命题。对每个非负整数 $k$，都有\n$$\n9k=C(25,k)\\quad\\Longleftrightarrow\\quad 15k=C(19,k).\n$$",
+      "title": "OEIS A115801 的两种二进制无进位乘法条件等价性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155836-5D46-oeis-a115801-carryless-multiplier-equivalence",
+  "review_scope": {
+    "boundary_cases": "Zero satisfies both equations because the carryless recursion has zero as its initial result, and ordinary multiplication by zero is zero.",
+    "correspondence": {
+      "conclusion": "The full frozen conclusion is an unrestricted biconditional between 9*k = a115801Carryless 25 k and 15*k = a115801Carryless 19 k, matching both proposed descriptions of A115801.",
+      "correspondence": "The source operation, exact multipliers, domain and bidirectional conclusion are preserved. The fixed upstream result has the same universal target after replacing carryless by binaryProduct using carryless_eq, whose body equals the frozen definition.",
+      "definitions": "Binary carryless multiplication means multiplying polynomials with binary coefficients over the two-element field. The source PARI program at line 279 and the pinned upstream convolution identification agree with the frozen even/odd XOR recursion.",
+      "hypotheses": "The only variable is k in Nat, including zero. Both equations use that shared variable and use ordinary natural multiplication for 9*k and 15*k.",
+      "reviewer": "site-review--Mf-h8zjAKWyQTnq-RlzQ7L5UlIuz9NzGSxH_AoAyyU",
+      "scope": "This review addresses only the full A115801 multiplier equivalence. A115809 subset inclusion is another question, A391850 inclusion is a weaker consequence, and the archive mentions a binary-run characterization without its precise statement.",
+      "source_statement": "OEIS A115801 rev. 20 NAME defines the first solution set, and the COMMENTS entry dated 21 December 2025 conjectures that the second equation defines that same set. The CROSSREFS row-15 conjecture repeats the statement for the positive terms."
+    },
+    "dependencies": "The target imports Mathlib and uses natural-number recursion, multiplication and bitwise XOR. The pinned external result and its operation bridge are used only to supply the separate solution.",
+    "domains": "Every nonnegative integer is in the quantified domain, and the binary product accepts two natural-number arguments.",
+    "nonvacuity": "The domain contains all natural numbers and the OEIS entry lists actual positive terms as well as zero. Neither side is made vacuous by an impossible hypothesis.",
+    "preparer": "site-publication-03b3255fd33a24946f04f0224b6b45698b0d4005",
+    "reviewer": "site-review--Mf-h8zjAKWyQTnq-RlzQ7L5UlIuz9NzGSxH_AoAyyU",
+    "source_sha256": "5daf676e6adc5772b3e68ac3ad88f258cbf0097c5b6fcc658371fc8a1094cf64",
+    "target_digest": "f5a53e0d0f0cd22ca80981ba5fc41256946a065bc0408d55f41b05722cbdf30a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "OEIS A115801, revision 20. NAME gives the first equation. COMMENTS, “Conjecture: also k such that 15*k = A048720(19,k).”, dated 21 December 2025, conjectures the second description of the same sequence.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen stated the equivalence as a conjecture on 21 December 2025 in OEIS A115801. OEIS A048720 records binary polynomial multiplication. Trureturing proves the full equivalence in CarrylessMultiplierEquivalence.result.",
+    "revision": "03b3255fd33a24946f04f0224b6b45698b0d4005",
+    "sha256": "5daf676e6adc5772b3e68ac3ad88f258cbf0097c5b6fcc658371fc8a1094cf64"
+  },
+  "source_digest": "5daf676e6adc5772b3e68ac3ad88f258cbf0097c5b6fcc658371fc8a1094cf64",
+  "sources": {
+    "README.md": {
+      "sha256": "5daf676e6adc5772b3e68ac3ad88f258cbf0097c5b6fcc658371fc8a1094cf64"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Multiply the binary polynomials encoded by the two natural numbers over the field with two elements. -/\ndef a115801Carryless (u k : ℕ) : ℕ :=\n  k.evenOddRec 0 (fun _ r => 2 * r) (fun _ r => (2 * r) ^^^ u)\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 9 * k = a115801Carryless 25 k ↔ 15 * k = a115801Carryless 19 k\n",
+    "state": "preparing",
+    "target_digest": "f5a53e0d0f0cd22ca80981ba5fc41256946a065bc0408d55f41b05722cbdf30a"
+  },
+  "target_id": "proposition"
+}
